@@ -1,9 +1,12 @@
 import { loadText } from "./loaders/textLoader.js";
+import { cleanText } from "./preprocessors/cleanText.js";
 
 async function main() {
-  const document = await loadText("./data/handbook.txt");
+  const rawText  = await loadText("./data/handbook.txt");
+  const cleanedText = cleanText(rawText);
 
-  console.log(document);
+  console.log(cleanedText);
+
 }
 
 main();
